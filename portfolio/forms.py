@@ -12,3 +12,6 @@ class AssetForm(forms.ModelForm):
     class Meta:
         model = Asset
         fields = ["name", "ticker", "price", "quantity", "currency"]
+        labels = {
+            "price": "Price (leave empty to fetch)",
+        }
