@@ -12,13 +12,12 @@ class UserProfile(models.Model):
         ("GBP", "GBP"),
     ]
     
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
     display_currency = models.CharField(max_length=3, choices=CURRENCY_CHOICES, default="USD")
     
     def __str__(self):
         return f"{self.user.username} ({self.display_currency})"
     
-
 
 class Account(models.Model):
     name = models.CharField(max_length=100)
@@ -35,11 +34,10 @@ class Account(models.Model):
         return total
     
     
-    
 class Asset(models.Model):
     name = models.CharField(max_length=100)
     ticker = models.CharField(max_length=100)
-    price = models.DecimalField(max_digits=14, decimal_places=6)
+    price = models.DecimalField(max_digits=14, decimal_places=6, null=True, blank=True)
     quantity = models.DecimalField(max_digits=14, decimal_places=6)
     currency = models.CharField(max_length=100)
     account = models.ForeignKey(Account, on_delete=models.CASCADE)
@@ -49,4 +47,4 @@ class Asset(models.Model):
     
     @property
     def total_value(self):
-        return self.quantity * self.price
+        return (self.price or Decimal("0.00")) * self.quantity

@@ -1,4 +1,4 @@
-name: task-django-deployment
+name: networth-tracker
 
 services:
   db:

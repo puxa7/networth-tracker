@@ -41,7 +41,7 @@ def _get_exchange_rate(from_currency, to_currency, cache):
 def home_view(request):
     profile, _ = UserProfile.objects.get_or_create(user=request.user)
     target_currency = profile.display_currency
-    accounts = list(Account.objects.filter(user=request.user).prefetch_related("asset_set"))
+    accounts = Account.objects.filter(user=request.user)
 
     rates_cache = {}
     net_worth = Decimal("0.00")
