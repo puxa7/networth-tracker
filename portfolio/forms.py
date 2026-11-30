@@ -15,3 +15,9 @@ class AssetForm(forms.ModelForm):
         labels = {
             "price": "Price (leave empty to fetch)",
         }
+        widgets = {
+            "ticker": forms.TextInput(attrs={
+                "list": "ticker-suggestions",
+                "autocomplete": "off",
+            }),
+        }

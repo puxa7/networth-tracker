@@ -105,6 +105,9 @@
 </dialog>
 
 <dialog id="editAssetModal">
+
+   
+
     <h3>Edit asset</h3>
 
     <form id="editAssetForm" method="post">
@@ -115,7 +118,7 @@
         </p>
         <p>
             <label for="edit_asset_ticker">Ticker:</label>
-            <input type="text" name="ticker" id="edit_asset_ticker">
+            <input type="text" name="ticker" id="edit_asset_ticker" list="ticker-suggestions" autocomplete="off">
         </p>
         <p>
             <label for="edit_asset_quantity">Quantity:</label>
@@ -139,4 +142,6 @@
         {% csrf_token %}
     </form>
 </dialog>
+
+<datalist id="ticker-suggestions"></datalist>
 {% endblock %}

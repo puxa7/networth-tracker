@@ -28,3 +28,50 @@ document.addEventListener('DOMContentLoaded', function () {
         modalToOpen.showModal();
     }
 });
+
+
+function attachTickerAutocomplete(input, datalist) {
+
+    if(!input || !datalist) {
+        return;
+    }
+
+    let timeout;
+
+    input.addEventListener('input', function () {
+        clearTimeout(timeout);
+        const q = this.value.trim();
+        if (q.length < 2){
+            datalist.innerHTML = '';
+            return;
+        }
+
+        timeout = setTimeout(async () => {
+            try {
+                const res = await fetch(`/search-tickers/?q=${encodeURIComponent(q)}`);
+                if (!res.ok) return;
+
+                const data = await res.json();
+                datalist.innerHTML = '';
+
+                (data.results || []).forEach(item => {
+                    const option = document.createElement('option');
+                    option.value = item.symbol;
+                    option.textContent = item.exchange ? `${item.name} (${item.exchange})` : item.name;
+                    datalist.appendChild(option);
+                });
+
+
+            } catch (err) {
+
+            }
+
+        }, 300);
+
+    });
+
+}
+
+const tickerDatalist = document.getElementById('ticker-suggestions');
+attachTickerAutocomplete(document.getElementById('id_ticker'), tickerDatalist);
+attachTickerAutocomplete(document.getElementById('edit_asset_ticker'), tickerDatalist);

@@ -8,6 +8,7 @@ import yfinance as yf
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth import logout
+from django.http import JsonResponse
 
 
 def _update_assets_prices(assets):
@@ -34,8 +35,8 @@ def _get_exchange_rate(from_currency, to_currency, cache):
         except Exception:
             cache[pair] = Decimal("1")
 
-    return cache[pair]    
-    
+    return cache[pair]
+
 
 @login_required
 def home_view(request):
@@ -49,7 +50,8 @@ def home_view(request):
     for account in accounts:
         account_total = Decimal("0.00")
         for asset in account.asset_set.all():
-            rate = _get_exchange_rate(asset.currency, target_currency, rates_cache)
+            rate = _get_exchange_rate(
+                asset.currency, target_currency, rates_cache)
             account_total += asset.total_value * rate
         account.converted_total_value = account_total
         net_worth += account_total
@@ -255,3 +257,29 @@ def edit_asset_view(request, pk):
         _update_assets_prices([asset])
 
     return redirect("account_detail", pk=asset.account.id)
+
+
+def search_tickers_view(request):
+    query = request.GET.get("q", "").strip()
+    
+    if len(query) < 2:
+        return JsonResponse({"results": []})
+    
+    try:
+        search = yf.Search(query, max_results=6)
+        quotes = search.quotes or []
+    except Exception:
+        return JsonResponse({"results": []})
+    
+    results = []
+    
+    for item in quotes:
+        if item.get("symbol"):
+            results.append({
+                "symbol": item.get("symbol"),
+                "name": item.get("shortname") or item.get("longname") or "",
+                "exxchange": item.get("exchange",""),
+            })        
+    
+
+    return JsonResponse({"results": results})

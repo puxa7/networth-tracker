@@ -26,4 +26,5 @@ urlpatterns = [
     path("assets/<int:pk>/delete/", views.delete_asset_view, name="delete_asset"),
     path("accounts/<int:pk>/refresh-prices/", views.refresh_account_prices_view, name="refresh_account_prices"),
     path("asset/<int:pk>/edit/", views.edit_asset_view, name="edit_asset"),
+    path("search-tickers/", views.search_tickers_view, name="search_tickers"),
 ]
