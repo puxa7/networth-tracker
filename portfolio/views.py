@@ -259,6 +259,7 @@ def edit_asset_view(request, pk):
     return redirect("account_detail", pk=asset.account.id)
 
 
+@login_required
 def search_tickers_view(request):
     query = request.GET.get("q", "").strip()
     

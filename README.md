@@ -90,3 +90,8 @@ Before running the project locally, make sure you have the following installed:
    - **Admin panel:** `http://localhost:8000/<your-ADMIN_URL>`
 
 
+## How do I run tests?
+```
+docker compose -f docker-compose.yml -f docker-compose.dev.yml exec web pytest -v
+```
+

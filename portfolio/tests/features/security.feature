@@ -7,4 +7,9 @@ Feature: protected views require authentication
 
     Examples:
         | view_name |
-        | home      |
+        | home |
+        | add_account |
+        | refresh_prices |
+        | settings |
+        | delete_user |
+        | search_tickers |
