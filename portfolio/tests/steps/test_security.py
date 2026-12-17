@@ -16,3 +16,6 @@ def request_the_view(client, view_name):
 def code_ceck(response, status_code):
     assert response.status_code == status_code
     
+@when(parsers.parse('I request the URL {url}'), target_fixture="response")
+def request_the_url(client, url):
+    return client.get(url)
