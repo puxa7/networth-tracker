@@ -192,23 +192,6 @@ def delete_account_view(request, pk):
 
 @login_required
 @require_POST
-def edit_asset_quantity_view(request, pk):
-    asset = get_object_or_404(Asset, id=pk, account__user=request.user)
-    raw_quantity = request.POST.get("quantity")
-
-    try:
-        new_quantity = Decimal(raw_quantity)
-        if new_quantity > 0:
-            asset.quantity = new_quantity
-            asset.save()
-    except (InvalidOperation, TypeError):
-        pass
-
-    return redirect("account_detail", pk=asset.account.id)
-
-
-@login_required
-@require_POST
 def delete_asset_view(request, pk):
     asset = get_object_or_404(Asset, id=pk, account__user=request.user)
     account_id = asset.account.id
@@ -259,6 +242,7 @@ def edit_asset_view(request, pk):
     return redirect("account_detail", pk=asset.account.id)
 
 
+@login_required
 def search_tickers_view(request):
     query = request.GET.get("q", "").strip()
     
