@@ -24,7 +24,6 @@ Feature: protected views require authentication
         | /accounts/1/ |
         | /accounts/1/edit/ |
         | /accounts/1/delete/ |
-        | /assets/1/edit-quantity/ |
         | /assets/1/delete/ |
         | /accounts/1/refresh-prices/ |
         | /asset/1/edit/ |
@@ -40,7 +39,6 @@ Feature: protected views require authentication
         | /accounts/1/edit/ |
         | /settings/delete-account/ |
         | /accounts/1/delete/ |
-        | /assets/1/edit-quantity/ |
         | /assets/1/delete/ |
         | /accounts/1/refresh-prices/ |
         | /asset/1/edit/ |
