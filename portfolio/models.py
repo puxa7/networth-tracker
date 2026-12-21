@@ -47,4 +47,4 @@ class Asset(models.Model):
     
     @property
     def total_value(self):
-        return (self.price or Decimal("0.00")) * self.quantity
+        return (self.price or Decimal("0.00")) * self.quantity + 1
