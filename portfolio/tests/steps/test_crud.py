@@ -1,0 +1,69 @@
+from pytest_bdd import given, when, then, scenarios, parsers
+from django.contrib.auth import get_user_model
+from portfolio.models import Account, Asset
+from django.urls import reverse
+from decimal import Decimal
+
+
+scenarios("../features/crud.feature")
+
+@given('the user is logged in', target_fixture="user")
+def user_login(client, db):
+    User = get_user_model()
+    user_a = User.objects.create_user(
+        username="test_user", password="test_pass")
+    client.force_login(user_a)
+    return user_a
+    
+@when(parsers.parse('the user creates an account named "{account_name}"'), target_fixture="response")
+def create_account(client, account_name, user):
+    #account_a = Account.objects.create(name=account_name, user=user)
+    response = client.post(reverse("add_account"), data={
+        "name": account_name
+    })
+    
+    return response
+
+@then('the response should redirect to the home page')
+def redirect(response):
+    assert response.status_code == 302
+    
+@then(parsers.parse('an account named "{account_name}" should exist for that user'))
+def account_should_exist(account_name, user):
+    assert Account.objects.filter(user=user, name=account_name).exists()
+    
+     
+@given(parsers.parse('a logged-in user has an account with an asset named "{asset_name}"'), target_fixture="data")
+def create_user_account_asset(client, db, asset_name):
+    User = get_user_model()
+    user_a = User.objects.create_user(username="usera", password="password_usera")
+    client.force_login(user_a)
+    
+    account_a = Account.objects.create(name="Savings account", user=user_a)
+    
+    asset_a = Asset.objects.create(
+        account=account_a,
+        name=asset_name,
+        price=Decimal("99.999999"),
+        quantity=Decimal("1.000000"),
+        ticker="AAPL",
+        currency="USD"
+    )
+    
+    return {"user": user_a, "account": account_a, "asset": asset_a}
+
+@when("the user deletes the asset", target_fixture="response")
+def delete_asset(client, data):
+    asset_a = data["asset"]
+    pk = asset_a.pk
+    
+    return client.post(reverse('delete_asset', kwargs={"pk": pk}))
+    
+@then('the response should redirect to the account detail page')
+def redirect(response):
+    assert response.status_code == 302
+    
+@then(parsers.parse('asset "{asset_name}" should no longer exist'))
+def check_no_exist(asset_name):
+    assert not Asset.objects.filter(name=asset_name).exists()
+
