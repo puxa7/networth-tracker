@@ -19,7 +19,7 @@ def request_the_view(client, view_name):
 
 
 @then(parsers.parse('the response status code should be {status_code:d}'))
-def code_ceck(response, status_code):
+def code_check(response, status_code):
     assert response.status_code == status_code
 
 
@@ -153,3 +153,5 @@ def check_user_b_changes(idor_data):
     assert account_from_db.name == "accountb"
     assert asset_from_db.name == "assetb"
     assert asset_from_db.price == Decimal("50.000000")
+    assert asset_from_db.quantity == Decimal("1.000000")
+    assert asset_from_db.ticker == "GOOG"
