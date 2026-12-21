@@ -15,7 +15,7 @@ Networth Tracker is a web application built with Django that helps users track t
 - **Database:** PostgreSQL
 - **Frontend:** HTML, CSS, Vanilla JavaScript (Django Templates)
 - **External API:** `yfinance` (Yahoo Finance)
-
+- **Tests:** pytest-bdd (Gherkin)
 ---
 
 ## What does it look like?
