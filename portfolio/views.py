@@ -273,3 +273,18 @@ def search_tickers_view(request):
     
 
     return JsonResponse({"results": results})
+
+
+@login_required
+def ticker_info_view(request):
+    ticker = request.GET.get("ticker", "").strip().upper()
+
+    if not ticker:
+        return JsonResponse({"currency": ""})
+    
+    try:
+        currency = yf.Ticker(ticker).fast_info.get("currency") or ""
+    except Exception:
+        currency = ""
+    
+    return JsonResponse({"currency": currency})
