@@ -12,6 +12,7 @@ function openEditAssetModal(btn) {
     document.getElementById('edit_asset_ticker').value = btn.dataset.ticker;
     document.getElementById('edit_asset_quantity').value = btn.dataset.quantity.replace(',', '.');
     document.getElementById('edit_asset_price').value = btn.dataset.price.replace(',', '.');
+    document.getElementById('edit_asset_currency').value = btn.dataset.currency;
 
     const deleteForm = document.getElementById('deleteAssetForm');
     deleteForm.action = btn.dataset.deleteUrl;

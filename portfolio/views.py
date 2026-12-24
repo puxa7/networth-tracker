@@ -216,10 +216,16 @@ def edit_asset_view(request, pk):
     ticker = request.POST.get("ticker", "").strip().upper()
     quantity_raw = request.POST.get("quantity", "").strip()
     price_raw = request.POST.get("price", "").strip()
+    currency = request.POST.get("currency", "").strip().upper()
 
     if name:
         asset.name = name
-    asset.ticker = ticker
+        
+    if ticker:
+        asset.ticker = ticker
+
+    if currency:
+        asset.currency = currency
 
     if quantity_raw:
         try:
