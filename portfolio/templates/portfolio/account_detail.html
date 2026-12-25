@@ -29,9 +29,8 @@
             <th>Ticker</th>
             <th>Quantity</th>
             <th>Price</th>
-            <th>Currency</th>
-            <th>Total value ({{ display_currency }})</th>
-            <th></th>
+            <th>Total value</th>
+            <th class="edit-col"></th>
         </tr>
     </thead>
     <tbody>
@@ -40,9 +39,8 @@
             <td>{{ asset.name }}</td>
             <td>{{ asset.ticker }}</td>
             <td>{{ asset.quantity|floatformat:'-3u' }}</td>
-            <td>{{ asset.price|floatformat:2 }}</td>
-            <td>{{ asset.currency }}</td>
-            <td>{{ asset.converted_total_value|floatformat:2 }}</td>
+            <td>{{ asset.price|floatformat:2 }} {{ asset.currency }}</td>
+            <td>{{ asset.converted_total_value|floatformat:2 }} {{ display_currency }}</td>
             <td>
                 <button type="button" class="btn-secondary"
                     data-url="{% url 'edit_asset' asset.id %}"
@@ -51,6 +49,7 @@
                     data-ticker="{{ asset.ticker }}"
                     data-quantity="{{ asset.quantity|floatformat:'-3u' }}"
                     data-price="{{ asset.price|floatformat:2 }}"
+                    data-currency="{{ asset.currency }}"
                     onclick="openEditAssetModal(this)">
                     Edit
                 </button>
@@ -127,6 +126,10 @@
         <p>
             <label for="edit_asset_price">Price (leave empty to fetch):</label>
             <input type="number" name="price" id="edit_asset_price" step="0.01" min="0">
+        </p>
+        <p>
+            <label for="edit_asset_currency">Currency</label>
+            <input type="text" name="currency" id="edit_asset_currency" maxlength="10" required>
         </p>
 
         <div class="modal-footer">
