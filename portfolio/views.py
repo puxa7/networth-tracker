@@ -282,17 +282,21 @@ def ticker_info_view(request):
         return JsonResponse({
             "currency": "",
             "name": "",
+            "price": "",
         })
         
     try:
         ticker_object = yf.Ticker(ticker)
         currency = ticker_object.fast_info.get("currency") or ""
+        price = round(ticker_object.fast_info["last_price"], 2)
         name = ticker_object.info.get("longName") or ""
     except Exception:
         currency = ""
         name = ""
+        price = ""
 
     return JsonResponse({
         "currency": currency,
         "name": name,
+        "price": price,
     })

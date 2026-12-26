@@ -11,10 +11,10 @@ class AccountForm(forms.ModelForm):
 class AssetForm(forms.ModelForm):
     class Meta:
         model = Asset
-        fields = ["name", "ticker", "price", "quantity", "currency"]
-        labels = {
-            "price": "Price (leave empty to fetch)",
-        }
+        fields = ["ticker", "quantity", "name", "price", "currency"]
+        #labels = {
+            #"price": "Price (leave empty to fetch)"
+        #}
         widgets = {
             "ticker": forms.TextInput(attrs={
                 "list": "ticker-suggestions",
