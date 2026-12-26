@@ -2,10 +2,11 @@
 {% block title %}{{ account.name }}{% endblock %}
 
 {% block content %}
+{% load numfmt %}
 <p class="back-link"><a href="{% url 'home' %}">&larr; Back to accounts</a></p>
 
 <h1>{{ account.name }}</h1>
-<p class="total-value">Total value: {{ account_total_value|floatformat:2 }} {{ display_currency }}</p>
+<p class="total-value">Total value: {{ account_total_value|spaced }} {{ display_currency }}</p>
 
 <div class="actions">
     <button type="button" onclick="openModal('assetModal')">+ Add asset</button>
@@ -38,17 +39,17 @@
         <tr>
             <td>{{ asset.name }}</td>
             <td>{{ asset.ticker }}</td>
-            <td>{{ asset.quantity|floatformat:'-3u' }}</td>
-            <td>{{ asset.price|floatformat:2 }} {{ asset.currency }}</td>
-            <td>{{ asset.converted_total_value|floatformat:2 }} {{ display_currency }}</td>
+            <td>{{ asset.quantity|spaced }}</td>
+            <td>{{ asset.price|spaced }} {{ asset.currency }}</td>
+            <td>{{ asset.converted_total_value|spaced }} {{ display_currency }}</td>
             <td>
                 <button type="button" class="btn-secondary"
                     data-url="{% url 'edit_asset' asset.id %}"
                     data-delete-url="{% url 'delete_asset' asset.id %}"
                     data-name="{{ asset.name }}"
                     data-ticker="{{ asset.ticker }}"
-                    data-quantity="{{ asset.quantity|floatformat:'-3u' }}"
-                    data-price="{{ asset.price|floatformat:2 }}"
+                    data-quantity="{{ asset.quantity|spaced }}"
+                    data-price="{{ asset.price|spaced }}"
                     data-currency="{{ asset.currency }}"
                     onclick="openEditAssetModal(this)">
                     Edit
