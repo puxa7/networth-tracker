@@ -121,3 +121,10 @@ attachCurrencyAutofill(
     document.getElementById('id_name'),
     document.getElementById('id_price'),
 );
+
+attachCurrencyAutofill(
+    document.getElementById('edit_asset_ticker'),
+    document.getElementById('edit_asset_currency'),
+    document.getElementById('edit_asset_name'),
+    document.getElementById('edit_asset_price'),
+);

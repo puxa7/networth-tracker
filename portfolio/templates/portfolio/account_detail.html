@@ -113,10 +113,6 @@
     <form id="editAssetForm" method="post">
         {% csrf_token %}
         <p>
-            <label for="edit_asset_name">Name:</label>
-            <input type="text" name="name" id="edit_asset_name" required>
-        </p>
-        <p>
             <label for="edit_asset_ticker">Ticker:</label>
             <input type="text" name="ticker" id="edit_asset_ticker" list="ticker-suggestions" autocomplete="off">
         </p>
@@ -125,14 +121,17 @@
             <input type="number" name="quantity" id="edit_asset_quantity" step="0.001" min="0.001" required>
         </p>
         <p>
-            <label for="edit_asset_price">Price (leave empty to fetch):</label>
+            <label for="edit_asset_name">Name:</label>
+            <input type="text" name="name" id="edit_asset_name" required>
+        </p>
+        <p>
+            <label for="edit_asset_price">Price:</label>
             <input type="number" name="price" id="edit_asset_price" step="0.01" min="0">
         </p>
         <p>
             <label for="edit_asset_currency">Currency</label>
             <input type="text" name="currency" id="edit_asset_currency" maxlength="10" required>
         </p>
-
         <div class="modal-footer">
             <div class="actions">
                 <button type="submit">Save</button>
