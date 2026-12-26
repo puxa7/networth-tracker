@@ -220,7 +220,7 @@ def edit_asset_view(request, pk):
 
     if name:
         asset.name = name
-        
+
     if ticker:
         asset.ticker = ticker
 
@@ -251,26 +251,25 @@ def edit_asset_view(request, pk):
 @login_required
 def search_tickers_view(request):
     query = request.GET.get("q", "").strip()
-    
+
     if len(query) < 2:
         return JsonResponse({"results": []})
-    
+
     try:
         search = yf.Search(query, max_results=6)
         quotes = search.quotes or []
     except Exception:
         return JsonResponse({"results": []})
-    
+
     results = []
-    
+
     for item in quotes:
         if item.get("symbol"):
             results.append({
                 "symbol": item.get("symbol"),
                 "name": item.get("shortname") or item.get("longname") or "",
-                "exxchange": item.get("exchange",""),
-            })        
-    
+                "exxchange": item.get("exchange", ""),
+            })
 
     return JsonResponse({"results": results})
 
@@ -280,11 +279,20 @@ def ticker_info_view(request):
     ticker = request.GET.get("ticker", "").strip().upper()
 
     if not ticker:
-        return JsonResponse({"currency": ""})
-    
+        return JsonResponse({
+            "currency": "",
+            "name": "",
+        })
+        
     try:
-        currency = yf.Ticker(ticker).fast_info.get("currency") or ""
+        ticker_object = yf.Ticker(ticker)
+        currency = ticker_object.fast_info.get("currency") or ""
+        name = ticker_object.info.get("longName") or ""
     except Exception:
         currency = ""
-    
-    return JsonResponse({"currency": currency})
+        name = ""
+
+    return JsonResponse({
+        "currency": currency,
+        "name": name,
+    })

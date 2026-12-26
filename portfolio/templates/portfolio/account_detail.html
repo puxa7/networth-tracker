@@ -70,8 +70,8 @@
     <form action="{% url 'edit_account' account.id %}" method="post">
         {% csrf_token %}
         <p>
-            <label for="id_name">Account name:</label>
-            <input type="text" name="name" id="id_name" value="{{ account.name }}" required maxlength="100">
+            <label for="edit_account_name">Account name:</label>
+            <input type="text" name="name" id="edit_account_name" value="{{ account.name }}" required maxlength="100">
         </p>
 
         <div class="modal-footer">

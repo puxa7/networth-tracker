@@ -77,8 +77,9 @@ const tickerDatalist = document.getElementById('ticker-suggestions');
 attachTickerAutocomplete(document.getElementById('id_ticker'), tickerDatalist);
 attachTickerAutocomplete(document.getElementById('edit_asset_ticker'), tickerDatalist);
 
-function attachCurrencyAutofill(tickerInput, currencyInput){
-    if (!tickerInput || !currencyInput){
+
+function attachCurrencyAutofill(tickerInput, currencyInput, nameInput){
+    if (!tickerInput || !currencyInput || !nameInput){
         return;
     }
 
@@ -100,6 +101,7 @@ function attachCurrencyAutofill(tickerInput, currencyInput){
             const data = await res.json();
             if (tickerInput.value.trim().toUpperCase() === ticker && data.currency) {
                 currencyInput.value = data.currency;
+                nameInput.value = data.name;
             }
 
 
@@ -115,5 +117,6 @@ function attachCurrencyAutofill(tickerInput, currencyInput){
 
 attachCurrencyAutofill(
     document.getElementById('id_ticker'),
-    document.getElementById('id_currency')
+    document.getElementById('id_currency'),
+    document.getElementById('id_name'),
 );
