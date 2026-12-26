@@ -2,8 +2,9 @@
 {% block title %}NetWorth{% endblock %}
 
 {% block content %}
+{% load numfmt %}
 <h1>Your accounts</h1>
-<p class="total-value">Net Worth: {{ net_worth|floatformat:2 }} {{ display_currency }}</p>
+<p class="total-value">Net Worth: {{ net_worth|spaced }} {{ display_currency }}</p>
 
 <div class="actions">
     <a href="{% url 'add_account' %}" class="btn">+ Add account</a>
@@ -18,7 +19,7 @@
     {% for account in accounts %}
     <a href="{% url 'account_detail' account.id %}" class="account-card">
         <span class="account-card-name">{{ account.name }}</span>
-        <span class="account-card-value">{{ account.converted_total_value|floatformat:2 }} {{ display_currency }}</span>
+        <span class="account-card-value">{{ account.converted_total_value|spaced }} {{ display_currency }}</span>
     </a>
     {% empty %}
     <p>You don't have any accounts yet. Click "+ Add account" to create your first one.</p>
