@@ -43,7 +43,7 @@ a:hover {
     gap: 6px;
     height: 36px;
     padding: 0 12px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     color: #334155;
     background-color: #ffffff;
@@ -306,44 +306,9 @@ dialog::backdrop {
     margin-top: 20px;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .modal-footer .actions {
     margin: 0;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 /* === Mobile === */
 
@@ -368,5 +333,30 @@ dialog::backdrop {
         margin-bottom: 16px;
     }
 
-    
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+
+    .nav-links,
+    .nav-user {
+        gap: 12px;
+    }
+
+    .actions {
+        
+        gap: 10px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions form button {
+        width: 100%;
+    }
+
+    .card form {
+        max-width: none;
+    }
 }
