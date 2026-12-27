@@ -306,6 +306,67 @@ dialog::backdrop {
     margin-top: 20px;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .modal-footer .actions {
     margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* === Mobile === */
+
+@media (max-width: 700px) {
+    body {
+        margin: 16px 0;
+        padding: 0 14px;
+    }
+
+    h1 {
+        font-size: 22px;
+        overflow-wrap: anywhere;
+    }
+
+    h2, h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    } 
+
+    .total-value {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+
+    
 }
