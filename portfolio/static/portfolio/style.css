@@ -310,6 +310,10 @@ dialog::backdrop {
     margin: 0;
 }
 
+.asset-edit-row {
+    display: none;
+}
+
 /* === Mobile === */
 
 @media (max-width: 700px) {
@@ -359,4 +363,120 @@ dialog::backdrop {
     .card form {
         max-width: none;
     }
+
+    .accounts-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .modal-footer .actions {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .modal-footer .actions button {
+        flex: 1;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    table {
+        border: none;
+        background-color: transparent;
+    }
+
+    thead {
+        display: none;
+    }
+
+    .edit-col,
+    .asset-row td.edit-col {
+        display: none;
+    }
+
+    .asset-row {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0; 
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+        padding: 10px 14px 4px;
+    }
+
+    .asset-row td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 5px 0;
+        font-size: 14px;
+        white-space: normal;
+        text-align: right;
+        border-bottom: 1px solid #f1f5f9;
+        overflow-wrap: anywhere;
+    }
+
+     .asset-row td:nth-last-child(2) {
+        border-bottom: none;
+    }
+
+
+
+
+
+    .asset-row td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #475569;
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .asset-edit-row {
+        display: block;
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        padding: 4px 14px 12px;
+        margin-bottom: 12px;
+    }
+
+    .asset-edit-row td {
+        padding: 0;
+        border-bottom: none;
+        text-align: left;
+        white-space: normal;
+    }
+
+    .asset-edit-row button {
+        width: 100%;
+    }
+
+    .empty-row td {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+        color: #64748b;
+        white-space: normal;
+    }
+
 }
