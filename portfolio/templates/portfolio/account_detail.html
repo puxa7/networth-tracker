@@ -23,46 +23,63 @@
 
 <h2>Your assets</h2>
 
-<table>
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Ticker</th>
-            <th>Quantity</th>
-            <th>Price</th>
-            <th>Total value</th>
-            <th class="edit-col"></th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for asset in assets %}
-        <tr>
-            <td>{{ asset.name }}</td>
-            <td>{{ asset.ticker }}</td>
-            <td>{{ asset.quantity|spaced }}</td>
-            <td>{{ asset.price|spaced }} {{ asset.currency }}</td>
-            <td>{{ asset.converted_total_value|spaced }} {{ display_currency }}</td>
-            <td>
-                <button type="button" class="btn-secondary"
-                    data-url="{% url 'edit_asset' asset.id %}"
-                    data-delete-url="{% url 'delete_asset' asset.id %}"
-                    data-name="{{ asset.name }}"
-                    data-ticker="{{ asset.ticker }}"
-                    data-quantity="{{ asset.quantity|spaced }}"
-                    data-price="{{ asset.price|spaced }}"
-                    data-currency="{{ asset.currency }}"
-                    onclick="openEditAssetModal(this)">
-                    Edit
-                </button>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="7">No assets yet.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Ticker</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total value</th>
+                <th class="edit-col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asset in assets %}
+            <tr class="asset-row">
+                <td data-label="Name">{{ asset.name }}</td>
+                <td data-label="Ticker">{{ asset.ticker }}</td>
+                <td data-label="Quantity">{{ asset.quantity|spaced }}</td>
+                <td data-label="Price">{{ asset.price|spaced }} {{ asset.currency }}</td>
+                <td data-label="Total">{{ asset.converted_total_value|spaced }} {{ display_currency }}</td>
+                <td class="edit-col">
+                    <button type="button" class="btn-secondary"
+                        data-url="{% url 'edit_asset' asset.id %}"
+                        data-delete-url="{% url 'delete_asset' asset.id %}"
+                        data-name="{{ asset.name }}"
+                        data-ticker="{{ asset.ticker }}"
+                        data-quantity="{{ asset.quantity|spaced }}"
+                        data-price="{{ asset.price|spaced }}"
+                        data-currency="{{ asset.currency }}"
+                        onclick="openEditAssetModal(this)">
+                        Edit
+                    </button>
+                </td>
+            </tr>
+            <tr class="asset-edit-row">
+                <td colspan="5">
+                    <button type="button" class="btn-secondary"
+                        data-url="{% url 'edit_asset' asset.id %}"
+                        data-delete-url="{% url 'delete_asset' asset.id %}"
+                        data-name="{{ asset.name }}"
+                        data-ticker="{{ asset.ticker }}"
+                        data-quantity="{{ asset.quantity|floatformat:'-3u' }}"
+                        data-price="{{ asset.price|floatformat:2 }}"
+                        data-currency="{{ asset.currency }}"
+                        onclick="openEditAssetModal(this)">
+                        Edit
+                    </button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr class="empty-row">
+                <td colspan="7">No assets yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 
 <dialog id="accountSettingsModal">
     <h3>Edit account</h3>
