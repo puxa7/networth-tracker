@@ -290,8 +290,9 @@ dialog {
     border: none;
     border-radius: 10px;
     padding: 24px;
-    width: 90%;
+    width: calc(100% - 32px);
     max-width: 400px;
+    box-sizing: border-box;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
@@ -477,6 +478,13 @@ dialog::backdrop {
         text-align: center;
         color: #64748b;
         white-space: normal;
+    }
+
+    dialog {
+        padding: 20px;
+        width: calc(100% - 28px);
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
     }
 
 }
