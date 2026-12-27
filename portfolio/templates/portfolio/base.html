@@ -13,8 +13,8 @@
     {% if user.is_authenticated %}
     <header class="navbar">
         <nav class="nav-links">
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'settings' %}">Settings</a>
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="{% url 'settings' %}" class="nav-link">Settings</a>
         </nav>
 
         <div class="nav-user">
