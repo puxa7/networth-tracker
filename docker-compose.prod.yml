@@ -1,0 +1,20 @@
+services:
+  nginx:
+    image: staticfloat/nginx-certbot
+    ports:
+      - "80:80"
+      - "443:443"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+      - 2606:4700:4700::1111
+      - 2001:4860:4860::8888
+    environment:
+      CERTBOT_EMAIL: ${CERTBOT_EMAIL}
+      CERTBOT_DOMAIN: ${CERTBOT_DOMAIN}
+    volumes:
+      - ./nginx:/etc/nginx/conf.d
+      - certbot_certs:/etc/letsencrypt
+    
+volumes:
+  certbot_certs:
