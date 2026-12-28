@@ -12,9 +12,10 @@ services:
     environment:
       CERTBOT_EMAIL: ${CERTBOT_EMAIL}
       CERTBOT_DOMAIN: ${CERTBOT_DOMAIN}
+      ENVSUBST_VARS: CERTBOT_DOMAIN
     volumes:
-      - ./nginx:/etc/nginx/conf.d
+      - ./nginx/prod:/etc/nginx/user.conf.d:ro
       - certbot_certs:/etc/letsencrypt
-    
+
 volumes:
   certbot_certs:

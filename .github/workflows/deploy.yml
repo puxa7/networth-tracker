@@ -37,9 +37,9 @@ jobs:
 
       - name: Run pytest in Docker
         run: |
-          docker compose build web
-          docker compose run --rm web python manage.py migrate --noinput
-          docker compose run --rm web pytest
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml build web
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm web python manage.py migrate --noinput
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm web pytest
 
   deploy:
     needs: test
@@ -59,6 +59,6 @@ jobs:
             cd ~/networth-tracker
             git fetch origin
             git reset --hard origin/main
-            docker compose up -d --build
-            docker compose exec -T web python manage.py migrate --noinput
-            docker compose exec -T web python manage.py collectstatic --noinput
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T web python manage.py migrate --noinput
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T web python manage.py collectstatic --noinput
