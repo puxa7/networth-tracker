@@ -33,6 +33,9 @@ class Account(models.Model):
             total += asset.total_value
         return total
     
+    class Meta:
+        ordering = ["-id"]
+    
     
 class Asset(models.Model):
     name = models.CharField(max_length=100)
@@ -48,3 +51,6 @@ class Asset(models.Model):
     @property
     def total_value(self):
         return (self.price or Decimal("0.00")) * self.quantity
+    
+    class Meta:
+        ordering = ["-id"]
