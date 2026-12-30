@@ -2,6 +2,8 @@ services:
   web:
     volumes:
       - .:/app
+    environment:
+      - GUNICORN_CMD_ARGS=--reload
 
   nginx:
     image: nginx:alpine
