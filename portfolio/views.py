@@ -268,7 +268,7 @@ def search_tickers_view(request):
             results.append({
                 "symbol": item.get("symbol"),
                 "name": item.get("shortname") or item.get("longname") or "",
-                "exxchange": item.get("exchange", ""),
+                "exchange": item.get("exchange", ""),
             })
 
     return JsonResponse({"results": results})

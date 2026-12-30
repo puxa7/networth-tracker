@@ -34,7 +34,7 @@ class Account(models.Model):
         return total
     
     class Meta:
-        ordering = ["-id"]
+        ordering = ["id"]
     
     
 class Asset(models.Model):
@@ -53,4 +53,4 @@ class Asset(models.Model):
         return (self.price or Decimal("0.00")) * self.quantity
     
     class Meta:
-        ordering = ["-id"]
+        ordering = ["id"]
