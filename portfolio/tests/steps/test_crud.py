@@ -16,8 +16,7 @@ def user_login(client, db):
     return user_a
     
 @when(parsers.parse('the user creates an account named "{account_name}"'), target_fixture="response")
-def create_account(client, account_name, user):
-    #account_a = Account.objects.create(name=account_name, user=user)
+def create_account(client, account_name):
     response = client.post(reverse("add_account"), data={
         "name": account_name
     })
@@ -32,7 +31,6 @@ def redirect(response):
 def account_should_exist(account_name, user):
     assert Account.objects.filter(user=user, name=account_name).exists()
     
-     
 @given(parsers.parse('a logged-in user has an account with an asset named "{asset_name}"'), target_fixture="data")
 def create_user_account_asset(client, db, asset_name):
     User = get_user_model()
@@ -67,3 +65,20 @@ def redirect(response):
 def check_no_exist(asset_name):
     assert not Asset.objects.filter(name=asset_name).exists()
 
+@given(parsers.parse('the user has an account named "{account_name}"'), target_fixture="account")
+def create_account_inside_db(account_name, user):
+    account_a = Account.objects.create(name=account_name, user=user)
+    return account_a
+
+@when('the user opens the account', target_fixture="response")
+def open_account(client, account):
+    pk = account.pk
+    return client.get(reverse('account_detail', kwargs={"pk": pk}))
+
+@then(parsers.parse('the response status should be {status_code:d}'))
+def check_status_code(status_code, response):
+    assert response.status_code == status_code
+    
+@then(parsers.parse('the page should show the account name "{account_name_2}"'))
+def check_account_name(account_name_2, response):
+    assert account_name_2 == response.context["account"].name

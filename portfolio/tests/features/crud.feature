@@ -1,13 +1,42 @@
 Feature: Basic account and asset management
 
+    # Create Account
     Scenario: Logged-in user can create an account
         Given the user is logged in
         When the user creates an account named "Savings"
         Then the response should redirect to the home page
         And an account named "Savings" should exist for that user
 
+    # Read Account
+    Scenario: Logged-in user can view their own account
+        Given the user is logged in
+        And the user has an account named "Savings"
+        When the user opens the account
+        Then the response status should be 200
+        And the page should show the account name "Savings"
+
+    # Update Account
+    #Scenario: Logged-in user can update their own account
+       # Given the user is logged in
+       # When the user creates an account named "Savings"
+       # When the user renames the account "Savings" to "Funds"
+        #Then the response should redirect to the home page
+        #And an account named "Funds" should exist for that user
+        #And an account named "Savings" should not exist for that user
+
+    # Delete Account
+
+    # Create Asset
+
+    # Read Asset
+
+    # Update Asset
+
+    # Delete Asset
     Scenario: Logged-in user can delete their own asset
         Given a logged-in user has an account with an asset named "Apple"
         When the user deletes the asset
         Then the response should redirect to the account detail page
         And asset "Apple" should no longer exist
+
+    
