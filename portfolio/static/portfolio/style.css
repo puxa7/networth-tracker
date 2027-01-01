@@ -307,6 +307,7 @@ dialog::backdrop {
 
 .empty-row td {
     text-align: center;
+    color: #64748b;
 }
 
 @media (max-width: 700px) {
