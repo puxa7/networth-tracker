@@ -24,8 +24,9 @@ def create_account(client, account_name):
     return response
 
 @then('the response should redirect to the home page')
-def redirect(response):
+def redirect_home(response):
     assert response.status_code == 302
+    assert response.url == reverse("home")
     
 @then(parsers.parse('an account named "{account_name}" should exist for that user'))
 def account_should_exist(account_name, user):
@@ -50,16 +51,23 @@ def create_user_account_asset(client, db, asset_name):
     
     return {"user": user_a, "account": account_a, "asset": asset_a}
 
-@when("the user deletes the asset", target_fixture="response")
+@when("the user deletes the asset", target_fixture="data_response_asset")
 def delete_asset(client, data):
     asset_a = data["asset"]
     pk = asset_a.pk
     
-    return client.post(reverse('delete_asset', kwargs={"pk": pk}))
+    response = client.post(reverse('delete_asset', kwargs={"pk": pk}))
+
+    return {"response": response, "account": data["account"]}
     
 @then('the response should redirect to the account detail page')
-def redirect(response):
+def redirect_detail_page(data_response_asset):
+    
+    account = data_response_asset["account"]
+    response = data_response_asset["response"]
+    
     assert response.status_code == 302
+    assert response.url == reverse("account_detail", kwargs={"pk": account.pk})
     
 @then(parsers.parse('asset "{asset_name}" should no longer exist'))
 def check_no_exist(asset_name):
@@ -82,3 +90,17 @@ def check_status_code(status_code, response):
 @then(parsers.parse('the page should show the account name "{account_name_2}"'))
 def check_account_name(account_name_2, response):
     assert account_name_2 == response.context["account"].name
+    
+@when(parsers.parse('the user renames the account "Savings" to "{new_account_name}"'), target_fixture="data_response_asset")
+def rename_account(client, new_account_name, account):
+    pk = account.pk
+    
+    response = client.post(reverse('edit_account', kwargs={"pk":pk}), data={
+        "name": new_account_name,
+    })
+    
+    return {"response": response, "account":account}
+       
+@then(parsers.parse('an account named "{bad_account_name}" should not exist for that user'))
+def bad_account_name(bad_account_name, user):
+    assert not Account.objects.filter(user=user, name=bad_account_name).exists()

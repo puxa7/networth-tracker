@@ -16,13 +16,13 @@ Feature: Basic account and asset management
         And the page should show the account name "Savings"
 
     # Update Account
-    #Scenario: Logged-in user can update their own account
-       # Given the user is logged in
-       # When the user creates an account named "Savings"
-       # When the user renames the account "Savings" to "Funds"
-        #Then the response should redirect to the home page
-        #And an account named "Funds" should exist for that user
-        #And an account named "Savings" should not exist for that user
+    Scenario: Logged-in user can update their own account
+        Given the user is logged in
+        And the user has an account named "Savings"
+        When the user renames the account "Savings" to "Funds"
+        Then the response should redirect to the account detail page
+        And an account named "Funds" should exist for that user
+        And an account named "Savings" should not exist for that user
 
     # Delete Account
 
