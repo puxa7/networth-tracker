@@ -65,7 +65,7 @@ The live version of the app is available here:
 Before running the project locally, make sure you have the following installed:
 
 - [Git](https://git-scm.com/)
-- [Docker](https://docs.docker.com/get-docker/) & [Docker Compose](https://docs.docker.com/compose/install/) (v2+)
+- [Docker](https://docs.docker.com/get-docker/) & [Docker Compose](https://docs.docker.com/compose/install/) (On Windows, make sure Docker is running in the system tray)
 
 ## How do I run it locally?
 
@@ -74,8 +74,7 @@ This project uses a base `docker-compose.yml` combined with either `docker-compo
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/puxa7/networth-tracker.git
-   cd networth-tracker
+   git clone https://github.com/puxa7/networth-tracker.git .
    ```
 
 2. **Configure environment variables**
