@@ -104,3 +104,8 @@ def rename_account(client, new_account_name, account):
 @then(parsers.parse('an account named "{bad_account_name}" should not exist for that user'))
 def bad_account_name(bad_account_name, user):
     assert not Account.objects.filter(user=user, name=bad_account_name).exists()
+    
+@when('the user deletes the account', target_fixture="response")
+def delete_account(client, account):
+    pk = account.pk
+    return client.post(reverse('delete_account', kwargs={"pk":pk}))

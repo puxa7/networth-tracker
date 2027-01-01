@@ -25,6 +25,13 @@ Feature: Basic account and asset management
         And an account named "Savings" should not exist for that user
 
     # Delete Account
+    Scenario: Logged-in user can delete their own account
+        Given the user is logged in
+        And the user has an account named "Savings"
+        When the user deletes the account
+        Then the response should redirect to the home page
+        And an account named "Savings" should not exist for that user
+
 
     # Create Asset
 
