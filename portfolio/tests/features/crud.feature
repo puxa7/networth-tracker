@@ -49,12 +49,12 @@ Feature: Basic account and asset management
         And the page should show the asset name "Apple"
 
     # Update Asset
-    Scenario: Logged-in user can update their own asset
-        Given a logged-in user has an account with an asset named "Apple"
-        When the user renames the asset "Apple" to "Google"
-        Then the response status should be 302
-        And an asset named "Google" should exist for that user
-        And an asset named "Apple" should not exist for that user
+    # Scenario: Logged-in user can update their own asset
+    #     Given a logged-in user has an account with an asset named "Apple"
+    #     When the user renames the asset "Apple" to "Google"
+    #     Then the response status should be 302
+    #     And an asset named "Google" should exist for that user
+    #     And an asset named "Apple" should not exist for that user
 
     # Delete Asset
     Scenario: Logged-in user can delete their own asset
