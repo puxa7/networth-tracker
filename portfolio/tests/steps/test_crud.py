@@ -135,3 +135,14 @@ def open_account_v2(data, client):
 @then(parsers.parse('the page should show the asset name "{asset_name_3}"'))
 def check_account_name(asset_name_3, response):
     assert asset_name_3 == response.context["assets"][0].name
+    
+@when(parsers.parse('the user renames the asset "Apple" to "{new_asset_name}"'), target_fixture="response")
+def change_asset_name(new_asset_name, client, data):
+    
+    asset = data["asset"]
+    
+    asset_pk = asset.pk
+    
+    return client.post(reverse('edit_asset', kwargs={"pk":asset_pk}), data={
+        
+    })

@@ -4,13 +4,15 @@ from decimal import Decimal
 from django.contrib.auth.models import User
 
 
+
 class UserProfile(models.Model):
+    
     CURRENCY_CHOICES = [
         ("USD", "USD"),
         ("PLN", "PLN"),
         ("EUR", "EUR"),
         ("GBP", "GBP"),
-    ]
+]
     
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     display_currency = models.CharField(max_length=3, choices=CURRENCY_CHOICES, default="USD")
