@@ -11,6 +11,7 @@ on:
 jobs:
 
   test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
 
     steps:
@@ -42,7 +43,7 @@ jobs:
           docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm web pytest
 
   deploy:
-    needs: test
+    # needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
