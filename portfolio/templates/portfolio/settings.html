@@ -22,6 +22,30 @@
         </p>
         <button type="submit">Save currency</button>
     </form>
+    <div>
+        <input type="text" name="name" id="edit_currency_name">
+        <button id="edit_currency_btn">Button Add Currency</button>
+
+        <script>
+            const button = document.getElementById('edit_currency_btn');
+            const select = document.getElementById('id_display_currency');
+            const input = document.getElementById('edit_currency_name');
+
+            button.addEventListener('click', function (){
+                
+                //console.log(input.value)
+
+                const nowaOpcja = new Option(input.value.toUpperCase(), input.value.toUpperCase());
+
+                // Dodanie na koniec listy
+                select.add(nowaOpcja);
+
+
+            })
+
+            
+        </script>
+    </div>
 </section>
 
 <section class="card">

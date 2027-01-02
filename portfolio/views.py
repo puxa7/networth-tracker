@@ -161,10 +161,10 @@ def settings_view(request):
 
     if request.method == "POST":
         currency = request.POST.get("display_currency")
-        valid_currencies = dict(UserProfile.CURRENCY_CHOICES)
-        if currency in valid_currencies:
-            profile.display_currency = currency
-            profile.save()
+        #valid_currencies = dict(UserProfile.CURRENCY_CHOICES)
+        
+        profile.display_currency = currency
+        profile.save()
         return redirect("settings")
 
     return render(request, "portfolio/settings.html", {
