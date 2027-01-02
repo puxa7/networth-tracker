@@ -16,8 +16,7 @@ def user_login(client, db):
     return user_a
     
 @when(parsers.parse('the user creates an account named "{account_name}"'), target_fixture="response")
-def create_account(client, account_name, user):
-    #account_a = Account.objects.create(name=account_name, user=user)
+def create_account(client, account_name):
     response = client.post(reverse("add_account"), data={
         "name": account_name
     })
@@ -25,14 +24,14 @@ def create_account(client, account_name, user):
     return response
 
 @then('the response should redirect to the home page')
-def redirect(response):
+def redirect_home(response):
     assert response.status_code == 302
+    assert response.url == reverse("home")
     
 @then(parsers.parse('an account named "{account_name}" should exist for that user'))
 def account_should_exist(account_name, user):
     assert Account.objects.filter(user=user, name=account_name).exists()
     
-     
 @given(parsers.parse('a logged-in user has an account with an asset named "{asset_name}"'), target_fixture="data")
 def create_user_account_asset(client, db, asset_name):
     User = get_user_model()
@@ -52,18 +51,61 @@ def create_user_account_asset(client, db, asset_name):
     
     return {"user": user_a, "account": account_a, "asset": asset_a}
 
-@when("the user deletes the asset", target_fixture="response")
+@when("the user deletes the asset", target_fixture="data_response_asset")
 def delete_asset(client, data):
     asset_a = data["asset"]
     pk = asset_a.pk
     
-    return client.post(reverse('delete_asset', kwargs={"pk": pk}))
+    response = client.post(reverse('delete_asset', kwargs={"pk": pk}))
+
+    return {"response": response, "account": data["account"]}
     
 @then('the response should redirect to the account detail page')
-def redirect(response):
+def redirect_detail_page(data_response_asset):
+    
+    account = data_response_asset["account"]
+    response = data_response_asset["response"]
+    
     assert response.status_code == 302
+    assert response.url == reverse("account_detail", kwargs={"pk": account.pk})
     
 @then(parsers.parse('asset "{asset_name}" should no longer exist'))
 def check_no_exist(asset_name):
     assert not Asset.objects.filter(name=asset_name).exists()
 
+@given(parsers.parse('the user has an account named "{account_name}"'), target_fixture="account")
+def create_account_inside_db(account_name, user):
+    account_a = Account.objects.create(name=account_name, user=user)
+    return account_a
+
+@when('the user opens the account', target_fixture="response")
+def open_account(client, account):
+    pk = account.pk
+    return client.get(reverse('account_detail', kwargs={"pk": pk}))
+
+@then(parsers.parse('the response status should be {status_code:d}'))
+def check_status_code(status_code, response):
+    assert response.status_code == status_code
+    
+@then(parsers.parse('the page should show the account name "{account_name_2}"'))
+def check_account_name(account_name_2, response):
+    assert account_name_2 == response.context["account"].name
+    
+@when(parsers.parse('the user renames the account "Savings" to "{new_account_name}"'), target_fixture="data_response_asset")
+def rename_account(client, new_account_name, account):
+    pk = account.pk
+    
+    response = client.post(reverse('edit_account', kwargs={"pk":pk}), data={
+        "name": new_account_name,
+    })
+    
+    return {"response": response, "account":account}
+       
+@then(parsers.parse('an account named "{bad_account_name}" should not exist for that user'))
+def bad_account_name(bad_account_name, user):
+    assert not Account.objects.filter(user=user, name=bad_account_name).exists()
+    
+@when('the user deletes the account', target_fixture="response")
+def delete_account(client, account):
+    pk = account.pk
+    return client.post(reverse('delete_account', kwargs={"pk":pk}))
