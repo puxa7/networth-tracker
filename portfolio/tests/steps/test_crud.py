@@ -109,3 +109,29 @@ def bad_account_name(bad_account_name, user):
 def delete_account(client, account):
     pk = account.pk
     return client.post(reverse('delete_account', kwargs={"pk":pk}))
+
+@when(parsers.parse('the user creates an asset named "{asset_name}"'), target_fixture="response")
+def user_creates_asset(client, asset_name, account):
+    account_pk = account.pk
+    return client.post(reverse('account_detail', kwargs={"pk":account_pk}), data={
+        "ticker": "AAPL",
+        "quantity": 1,
+        "name":asset_name,
+        "price":Decimal("50.9"),
+        "currency": "USD",
+    })
+
+@then(parsers.parse('an asset named "{asset_name_2}" should exist for that user'))
+def check_asset_exist(user, asset_name_2, account):
+    assert account.asset_set.filter(name=asset_name_2).exists()
+    
+@when(parsers.parse('the user opens the account v2'), target_fixture="response")
+def open_account_v2(data, client):
+    account = data["account"]
+    pk = account.pk
+    return client.get(reverse('account_detail', kwargs={"pk": pk}))
+    
+    
+@then(parsers.parse('the page should show the asset name "{asset_name_3}"'))
+def check_account_name(asset_name_3, response):
+    assert asset_name_3 == response.context["assets"][0].name
